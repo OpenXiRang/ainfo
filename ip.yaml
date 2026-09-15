@@ -4,7 +4,6 @@ spec: '0.1'
 kind: ip
 lang:
 - bsv
-- bh
 identity:
   slug: archinfo-tapeout-bsv
   display_name: Chip identity registers
@@ -236,6 +235,6 @@ area:
     tool: ecc
     pdk: ics55
     freq_mhz: 100
-    measured: '2026-09-15'
+    measured: '2026-09-16'
     toolchain: bsc 2026.01 · yosys 0.68+195 · ecc 0.1.0a11
-    gen_digest: sha256:aab2d4153dcf4747
+    gen_digest: sha256:385928dcc4d011e3
