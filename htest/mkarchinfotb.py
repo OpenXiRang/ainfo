@@ -62,7 +62,7 @@ verdict = ("vendor and soc read the JEP106 identity in the mvendorid and SMCCC S
 
 TEMPLATE = r'''package Archinfo@L@Tb;
 
-// 由 tb/mkarchinfotb.py 生成，勿手改。这一点：@KNOBS@
+// 由 htest/mkarchinfotb.py 生成，勿手改。这一点：@KNOBS@
 
 import StmtFSM::*;
 import RegIf::*;
