@@ -41,12 +41,16 @@ if (n << 7 | low) != 0x60A or f"jep106:{n:02x}{low:02x}" != "jep106:0c0a":
     raise SystemExit("拆法对不上特权规范的例子，不生成测试台")
 
 bank, code = split([0x7F] * k["bank"] + [with_parity(k["maker"])])
+cap_val = (k["part"] << 16) | (k["rev"] << 8) | k["harts"]
 want = [
     ("vendor", 0x00, bank << 7 | code),
     ("soc", 0x04, bank << 24 | code << 16 | k["part"]),
     ("revision", 0x08, k["rev"]),
     ("harts", 0x0C, k["harts"]),
     ("ram", 0x10, k["ramBytes"]),
+    ("arch_id", 0xF4, 0x06000014),
+    ("cap", 0xF8, cap_val),
+    ("version", 0xFC, 0x00010000),
 ]
 
 checks = "\n".join(f"""    action
