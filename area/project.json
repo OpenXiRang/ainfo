@@ -2,22 +2,22 @@
   "schema_version": 1,
   "project_id": "proj_syn",
   "name": "syn",
-  "design_name": "archinfo",
+  "design_name": "ainfo",
   "description": "",
   "root_path": "/tmp/syn",
-  "created_at": "2026-12-06T13:33:34.541131+00:00",
-  "updated_at": "2026-12-06T13:33:34.541131+00:00",
+  "created_at": "2026-12-08T04:32:34.067017+00:00",
+  "updated_at": "2026-12-08T04:32:34.067017+00:00",
   "base_design": {
     "pdk": "ics55",
     "pdk_root": "/home/runner/.local/share/ecc/pdks/icsprout55/v1.10.102",
-    "top_module": "mkArchinfoBare_0_0_0_0_1_65536",
+    "top_module": "mkAinfoBare_0_0_0_0_1_65536",
     "clock": "clk",
     "rtl_list": [
       "rtl/files.f"
     ],
     "parameters": {
-      "design": "archinfo",
-      "top_module": "mkArchinfoBare_0_0_0_0_1_65536",
+      "design": "ainfo",
+      "top_module": "mkAinfoBare_0_0_0_0_1_65536",
       "clock": "clk",
       "frequency_max": 100.0,
       "die_area_mode": "utilitization_margin"
@@ -37,15 +37,15 @@
   "workspaces": [
     {
       "workspace_id": "default",
-      "name": "archinfo",
+      "name": "ainfo",
       "workspace_path": "/tmp/syn/default",
       "source_workspace_id": null,
       "branch_from": null,
       "start_step": "Synth",
       "end_step": "Synth",
       "status": "success",
-      "created_at": "2026-12-06T13:33:34.541131+00:00",
-      "updated_at": "2026-12-06T13:33:50.972087+00:00",
+      "created_at": "2026-12-08T04:32:34.067017+00:00",
+      "updated_at": "2026-12-08T04:32:49.797620+00:00",
       "parameter_patch": {},
       "metrics_summary": {},
       "step_metrics": {}
