@@ -1,17 +1,17 @@
-name: archinfo
+name: ainfo
 version: 0.1.0
 spec: '0.3'
 kind: ip
 lang:
 - bsv
 identity:
-  slug: archinfo-tapeout-bsv
+  slug: ainfo-xirang-bsv
   display_name: Chip identity registers
   summary: Read-only registers giving the JEDEC vendor, SoC ID, revision, hart count, RAM size and self-discovery IDs.
   category: peripheral
   subcategories:
   - identity
-  ip_family: archinfo
+  ip_family: ainfo
   integration_profile:
   - apb4-slave
   maturity: simulated
@@ -60,10 +60,10 @@ params:
     - 4294967295
 emit:
 - kind: bsv
-  package: Archinfo
-  module: mkArchinfo
-  config_type: ArchinfoCfg
-  interface: ArchinfoIfc
+  package: Ainfo
+  module: mkAinfo
+  config_type: AinfoCfg
+  interface: AinfoIfc
   ctrl: regs
 - kind: verilog-flat
   bus: apb4

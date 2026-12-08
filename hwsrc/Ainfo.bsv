@@ -1,23 +1,23 @@
-package Archinfo;
+package Ainfo;
 
 import RegIf::*;
-import ArchinfoRegs::*;
+import AinfoRegs::*;
 import Jep106::*;
 
 typedef struct {
   Bit#(0) none;
-} ArchinfoCfg;
+} AinfoCfg;
 
-interface ArchinfoIfc#(numeric type aw, numeric type dw,
+interface AinfoIfc#(numeric type aw, numeric type dw,
                        numeric type bank, numeric type maker, numeric type part,
                        numeric type rev, numeric type harts, numeric type ramBytes);
   interface RegIf#(aw, dw) regs;
 endinterface
 
-module mkArchinfo#(ArchinfoCfg cfg)(ArchinfoIfc#(aw, dw, bank, maker, part, rev, harts, ramBytes))
+module mkAinfo#(AinfoCfg cfg)(AinfoIfc#(aw, dw, bank, maker, part, rev, harts, ramBytes))
     provisos (Mul#(TDiv#(dw, 8), 8, dw), Add#(_a, 8, aw), Add#(_b, 32, dw));
 
-  ArchinfoRegsIfc#(aw, dw) r <- mkArchinfoRegs;
+  AinfoRegsIfc#(aw, dw) r <- mkAinfoRegs;
 
   Jep106 id = jep106(valueOf(bank), valueOf(maker));
 

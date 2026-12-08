@@ -1,4 +1,4 @@
-"""archinfo 的行为测试台：读五个只读寄存器，与这一点的参数算出的期望值比。
+"""ainfo 的行为测试台：读五个只读寄存器，与这一点的参数算出的期望值比。
 
 期望值不照被测件的写法算：从 JEDEC JEP106 的原始字节序列算起（`bank` 个续码 0x7f，接一个带奇校验位的
 最后字节），查过每个字节的奇校验，再照 RISC-V 特权规范 3.1.2 拆出续码个数与去掉校验位的低 7 位，
@@ -64,17 +64,17 @@ checks = "\n".join(f"""    action
 verdict = ("vendor and soc read the JEP106 identity in the mvendorid and SMCCC SOC_ID layouts, "
            "and revision, harts and ram read the configured values")
 
-TEMPLATE = r'''package Archinfo@L@Tb;
+TEMPLATE = r'''package Ainfo@L@Tb;
 
-// 由 htest/mkarchinfotb.py 生成，勿手改。这一点：@KNOBS@
+// 由 htest/mkainfotb.py 生成，勿手改。这一点：@KNOBS@
 
 import StmtFSM::*;
 import RegIf::*;
-import Archinfo::*;
+import Ainfo::*;
 
 (* synthesize *)
-module mkArchinfo@L@Tb(Empty);
-  ArchinfoIfc#(8, 32, @TARGS@) d <- mkArchinfo(ArchinfoCfg { none: ? });
+module mkAinfo@L@Tb(Empty);
+  AinfoIfc#(8, 32, @TARGS@) d <- mkAinfo(AinfoCfg { none: ? });
   Reg#(Bool) bad <- mkReg(False);
 
   Stmt test = seq
@@ -91,7 +91,7 @@ module mkArchinfo@L@Tb(Empty);
 
   rule fin (started && fsm.done);
     if (bad) $display("FAILED");
-    else $display("PASS archinfo: @VERDICT@");
+    else $display("PASS ainfo: @VERDICT@");
     $finish(bad ? 1 : 0);
   endrule
 endmodule
@@ -105,5 +105,5 @@ txt = (TEMPLATE.replace("@L@", label)
        .replace("@CHECKS@", checks)
        .replace("@VERDICT@", verdict))
 
-(out / f"Archinfo{label}Tb.bsv").write_text(txt, encoding="utf-8")
-print(f"  archinfo 行为测试台就位：{k}")
+(out / f"Ainfo{label}Tb.bsv").write_text(txt, encoding="utf-8")
+print(f"  ainfo 行为测试台就位：{k}")

@@ -1,4 +1,4 @@
-ip: archinfo
+ip: ainfo
 contract: { aw: 8, dw: 32 }
 base: 0x10012000
 size: 0x100

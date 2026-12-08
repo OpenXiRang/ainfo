@@ -1,8 +1,8 @@
 <div align="center">
 
-<h1>archinfo</h1>
+<h1>ainfo</h1>
 
-<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-2E3440?style=flat-square"></a>
+<a href="https://github.com/OpenXiRang/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-2E3440?style=flat-square"></a>
 <img alt="lang" src="https://img.shields.io/badge/lang-BSV-4C6A92?style=flat-square">
 <img alt="bus" src="https://img.shields.io/badge/bus-flat-5E81AC?style=flat-square">
 <a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
@@ -55,9 +55,9 @@
 <h3>Usage</h3>
 
 ```console
-$ ran lint archinfo
-$ ran test archinfo
-$ ran export archinfo -f rdl
+$ ran lint ainfo
+$ ran test ainfo
+$ ran export ainfo -f rdl
 ```
 
 <hr>
